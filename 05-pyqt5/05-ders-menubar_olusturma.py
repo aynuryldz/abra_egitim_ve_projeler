@@ -22,8 +22,8 @@ class window(QMainWindow):
         self.en=640
         self.boy=400
         self.arayüz()
-#QAction ile çalıştırılabilecek işlemler oluşturulur.çıkış yapmak gibi    def arayüz(self):
 
+#QAction ile çalıştırılabilecek işlemler oluşturulur.çıkış yapmak gibi  
     def arayüz(self):
         self.setWindowTitle(self.baslik)#önceden belirlenen değerleri alırız.
         self.setGeometry(self.sol, self.ust, self.en, self.boy)
@@ -32,18 +32,19 @@ class window(QMainWindow):
         fileMenu = anaMenu.addMenu("File") #anaMenu çubuğuna File adlı bir menü ekler.Oluşan menüyü fileMenu adıyla saklar.       
         editMenU = anaMenu.addMenu("Edit")
         viewMenu = anaMenu.addMenu("View")
-        newProject = fileMenu.addMenu('New')
-        icerik=newProject.addAction("Yeni proje oluşturuldu.")
+        newProject = fileMenu.addMenu('New')#filenin içine lat menü ekler new adında
+        icerik=newProject.addAction("Yeni proje oluştur.")
         icerik.triggered.connect(self.tiklandi)
 
         cikisButonu = QAction(QIcon("exit.png"), "Çıkış", self) #çıkış butonu oluşturur.
         cikisButonu.setShortcut("Ctrl+Q") #çıkış butonuna kısayol atar.
         cikisButonu.setStatusTip("Uygulamayı kapat.") 
-        cikisButonu.triggered.connect(self.close) #çıkış butonuna tıklandığında pencereyi kapatır.
+        cikisButonu.triggered.connect(self.cikis) #çıkış butonuna tıklandığında pencereyi kapatır.
         fileMenu.addAction(cikisButonu) #fileMenu menüsüne çıkış butonunu ekler.
     def tiklandi(self):
         print("tıklandı")
-
+    def cikis(self):
+        self.close()
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     ekran = window()
